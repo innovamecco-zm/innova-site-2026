@@ -1,3 +1,5 @@
+import { MSIKA, APHUNZI } from '../../content/site'
+import type { ProductKey } from '../../content/nav'
 import { useId } from 'react'
 
 interface MarkProps {
@@ -83,4 +85,65 @@ export function ZedLogo({ className = '', size = 'sm', endorsed = true }: ZedLog
       {endorsed && <span className={`${s.by} font-normal leading-none tracking-normal text-muted`}>by Meco Innova</span>}
     </span>
   )
+}
+
+// ── Msika ──────────────────────────────────────────────────────────────────────────
+// The owner's logo files, in public/brand/msika/.
+
+/** Msika icon: map pin with a striped-awning stall on a cream tile. */
+export function MsikaMark({ className }: MarkProps) {
+  return <img src={MSIKA.logo.icon} alt="" aria-hidden="true" width={512} height={512} className={className} />
+}
+
+/** Horizontal logo heights (612×192 artwork, so width follows). */
+const MSIKA_SIZES = {
+  sm: { logo: 'h-7', by: 'text-[12px]' },
+  md: { logo: 'h-10', by: 'text-[13px]' },
+  lg: { logo: 'h-14 sm:h-16', by: 'text-[13px]' },
+} as const
+
+/** Msika lockup (on-dark variant: the ink wordmark recoloured to Msika cream) + "by Meco Innova". */
+export function MsikaLogo({ className = '', size = 'sm', endorsed = true }: ZedLogoProps) {
+  const s = MSIKA_SIZES[size]
+  return (
+    <span className={`inline-flex flex-wrap items-center gap-x-2 gap-y-1 ${className}`}>
+      <img src={MSIKA.logo.horizontalOnDark} alt="Msika" width={612} height={192} className={`${s.logo} w-auto`} />
+      {endorsed && <span className={`${s.by} font-normal leading-none tracking-normal text-muted`}>by Meco Innova</span>}
+    </span>
+  )
+}
+
+// ── Aphunzi ────────────────────────────────────────────────────────────────────────
+// Icon from aphunzi.com (public/brand/aphunzi/) + lowercase "aphunzi" wordmark, Nunito 800.
+
+export function AphunziMark({ className }: MarkProps) {
+  return <img src={APHUNZI.logo.icon} alt="" aria-hidden="true" width={512} height={512} className={className} />
+}
+
+export function AphunziLogo({ className = '', size = 'sm', endorsed = true }: ZedLogoProps) {
+  const s = ZED_SIZES[size]
+  return (
+    <span className={`inline-flex flex-wrap items-center gap-x-2 gap-y-1 ${className}`}>
+      <AphunziMark className={`${s.mark} shrink-0 rounded-[22%]`} />
+      <span className={`${s.text} font-aphunzi font-extrabold leading-none tracking-normal text-aphunzi`}>
+        <span aria-hidden="true">aphunzi</span>
+        <span className="sr-only">Aphunzi</span>
+      </span>
+      {endorsed && <span className={`${s.by} font-normal leading-none tracking-normal text-muted`}>by Meco Innova</span>}
+    </span>
+  )
+}
+
+/** The product's mark (small square), by key. */
+export function ProductMark({ product, className }: { product: ProductKey; className?: string }) {
+  if (product === 'zed') return <ZedMark className={className} />
+  if (product === 'msika') return <MsikaMark className={className} />
+  return <AphunziMark className={className} />
+}
+
+/** The product's full lockup, by key. */
+export function ProductLogo({ product, ...props }: ZedLogoProps & { product: ProductKey }) {
+  if (product === 'zed') return <ZedLogo {...props} />
+  if (product === 'msika') return <MsikaLogo {...props} />
+  return <AphunziLogo {...props} />
 }

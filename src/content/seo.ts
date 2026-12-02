@@ -1,5 +1,5 @@
 import { CURRENCY, PLANS } from './pricing'
-import { SITE, ZED_CRM } from './site'
+import { MSIKA, APHUNZI, SITE, ZED_CRM } from './site'
 
 export interface RouteMeta {
   path: string
@@ -20,11 +20,32 @@ export const ROUTES: RouteMeta[] = [
     index: true,
   },
   {
+    path: '/products',
+    title: 'Products | Meco Innova',
+    description: `Software Meco Innova builds and runs in Lusaka: ${ZED_CRM.name} for sales teams, ${MSIKA.name} for Lusaka’s market traders, and ${APHUNZI.inline} for schools. All priced in Kwacha.`,
+    index: true,
+  },
+  {
+    path: '/products/msika',
+    title: `${MSIKA.name} — ${MSIKA.tagline} | Meco Innova`,
+    ogImage: '/og-msika.png',
+    description:
+      'Msika puts Lusaka’s market traders online. Search every market, compare prices in Kwacha, message the trader on WhatsApp and walk straight to their stall.',
+    index: true,
+  },
+  {
+    path: '/products/aphunzi',
+    title: `${APHUNZI.name} — School management that works offline | Meco Innova`,
+    ogImage: '/og-aphunzi.png',
+    description: `${APHUNZI.name} by Meco Innova: attendance, marks, report cards, fees and SMS to parents in one school system that keeps working offline and syncs when the connection comes back.`,
+    index: true,
+  },
+  {
     path: '/products/zed-crm',
     title: 'Zed CRM — The Kwacha-priced CRM for Zambian SMEs | Meco Innova',
     ogImage: '/og-zed-crm.png',
     description:
-      `Leads, pipeline, contacts, quotations and email in one CRM. Works on your phone, priced in Kwacha. Free for ${ZED_CRM.trialLabel}, no credit card.`,
+      `Leads, pipeline, contacts, quotations and email in one CRM. Works on your phone, priced in Kwacha. Start with a ${ZED_CRM.trial}, no credit card.`,
     index: true,
   },
   {
@@ -63,6 +84,7 @@ export const ROUTES: RouteMeta[] = [
 export const REDIRECTS: Record<string, string> = {
   '/get-started': '/products/zed-crm',
   '/compliance': '/about',
+  '/products/schools': '/products/aphunzi',
 }
 
 export const NOT_FOUND_META = ROUTES[ROUTES.length - 1]

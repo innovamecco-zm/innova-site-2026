@@ -1,6 +1,6 @@
 import { useRef, type ReactNode, type PointerEvent } from 'react'
 import { isFinePointer, prefersReducedMotion } from '../../lib/device'
-import type { Brand } from './ButtonLink'
+import { BRAND, type Brand } from '../../lib/brand'
 
 interface TiltCardProps {
   children: ReactNode
@@ -8,7 +8,7 @@ interface TiltCardProps {
   /** Max tilt in degrees (capped at 8). */
   max?: number
   as?: 'div' | 'article' | 'li'
-  /** `zed` = Zed-blue hover edge; `meco` = neutral. */
+  /** Product brands get their own hover edge; `meco` = neutral. */
   brand?: Brand
 }
 
@@ -52,7 +52,7 @@ export function TiltCard({ children, className = '', max = 6, as: Tag = 'div', b
         ref={ref as never}
         onPointerMove={onMove}
         onPointerLeave={onLeave}
-        className={`card tilt-card group h-full transition-[transform,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${brand === 'zed' ? 'zed-scope hover:border-zed/60' : 'hover:border-line-strong'} hover:shadow-[0_24px_48px_-16px_rgba(0,0,0,0.7)] ${className}`}
+        className={`card tilt-card group h-full transition-[transform,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${BRAND[brand].scope} ${BRAND[brand].hoverBorder} hover:shadow-[0_24px_48px_-16px_rgba(0,0,0,0.7)] ${className}`}
       >
         <span
           aria-hidden="true"

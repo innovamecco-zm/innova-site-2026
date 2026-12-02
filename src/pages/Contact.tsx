@@ -6,19 +6,7 @@ import { PageHero } from '../components/ui/PageHero'
 import { ButtonLink } from '../components/ui/ButtonLink'
 import { WhatsAppIcon } from '../components/layout/WhatsAppFab'
 import { CONTACT_ENDPOINT, SITE, WHATSAPP_URLS } from '../content/site'
-
-const NEED_GROUPS: { label: string; options: string[] }[] = [
-  { label: 'Zed CRM', options: ['Zed CRM (trial, pricing or support)'] },
-  { label: 'Services', options: ['A website', 'Business email & domains', 'Custom software', 'IT management'] },
-  { label: 'Other', options: ['Marketplace updates', 'Something else'] },
-]
-
-/** ?need= values that preselect an option (services opens on the first Services option). */
-const NEED_PRESETS: Record<string, string> = {
-  zed: 'Zed CRM (trial, pricing or support)',
-  services: 'A website',
-  marketplace: 'Marketplace updates',
-}
+import { NEED_GROUPS, NEED_PRESETS } from '../content/contact'
 
 type Status = 'idle' | 'sending' | 'sent' | 'error'
 

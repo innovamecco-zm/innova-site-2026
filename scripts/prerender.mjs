@@ -29,7 +29,10 @@ const manifest = JSON.parse(fs.readFileSync(path.join(dist, '.vite', 'manifest.j
 // Route -> page module, for <link rel="modulepreload"> of the chunk hydration will need.
 const PAGE_SRC = {
   '/': 'src/pages/Home.tsx',
+  '/products': 'src/pages/ProductsIndex.tsx',
   '/products/zed-crm': 'src/pages/ZedCrm.tsx',
+  '/products/msika': 'src/pages/Msika.tsx',
+  '/products/aphunzi': 'src/pages/Aphunzi.tsx',
   '/services': 'src/pages/Services.tsx',
   '/work': 'src/pages/Work.tsx',
   '/about': 'src/pages/About.tsx',

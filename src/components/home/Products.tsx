@@ -9,7 +9,7 @@ import { SectionHeader } from '../ui/SectionHeader'
 import { ScreenStack } from './ScreenStack'
 
 /** Price teaser derived from pricing.ts so it can't drift from the pricing table. */
-const TEASER = `Plans from ${CURRENCY}${PLANS[0].price}/month · ${ZED_CRM.trialLabel} free`
+const TEASER = `Plans from ${CURRENCY}${PLANS[0].price}/month · ${ZED_CRM.trial}`
 
 /** Home: the Zed CRM section. Brand `zed` only — Zed blue, no Meco gradient. */
 export function Products() {

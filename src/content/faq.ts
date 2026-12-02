@@ -10,7 +10,8 @@ export interface FaqItem {
 export const ZED_FAQ: FaqItem[] = [
   {
     q: 'Is there a free trial?',
-    a: `Yes. Every plan is free for the first ${ZED_CRM.trialLabel}, and you don’t need a credit card. Sign up at zedcrms.com.`,
+    // "you don’t need a credit card" — see TODO(owner) on ZED_CRM.noCard.
+    a: `Yes. Every plan starts with a ${ZED_CRM.trial}, and you don’t need a credit card. Sign up at zedcrms.com.`,
     links: { 'zedcrms.com': ZED_CRM.signupUrl },
   },
   {
@@ -33,5 +34,20 @@ export const ZED_FAQ: FaqItem[] = [
     q: 'Can you help us move from spreadsheets?',
     a: 'Yes. Message the Zed CRM team on WhatsApp and we’ll help you bring your existing contacts and leads across.',
     links: { WhatsApp: 'zed-whatsapp' },
+  },
+]
+
+export const MSIKA_FAQ: FaqItem[] = [
+  {
+    q: 'Can I buy on the site?',
+    a: 'Not yet. You order directly with the trader on WhatsApp, then pay and collect at the stall.',
+  },
+  {
+    q: 'Is my shop eligible if I’m not in a market?',
+    a: 'Yes, if you have a fixed spot. Street shops are listed by area.',
+  },
+  {
+    q: 'How do I get the verified badge?',
+    a: 'Our team confirms your stall by phone or a visit.',
   },
 ]

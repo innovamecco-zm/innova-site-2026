@@ -9,6 +9,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
 import QRCode from 'qrcode'
+import opentype from 'opentype.js'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const pub = path.join(root, 'public')
@@ -90,6 +91,52 @@ const ogZed = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"
   <text x="80" y="540" font-family="Geist, 'Segoe UI', Arial, sans-serif" font-size="24" fill="${MUTED}">by Meco Innova · zedcrms.com</text>
 </svg>`
 write('og-zed-crm.png', await sharp(Buffer.from(ogZed)).png({ compressionLevel: 9 }).toBuffer())
+
+// Msika OG image (used on /products/msika only): Msika colours only, endorsed by Meco Innova.
+// Uses the owner's horizontal logo (on-dark variant: ink wordmark recoloured to Msika cream).
+const MSIKA_GREEN = '#14703F'
+const MSIKA_ORANGE = '#EF7D00'
+const MSIKA_INK = '#173326'
+const MSIKA_CREAM = '#FFF8EE'
+const msikaLogo = fs.readFileSync(path.join(pub, 'brand/msika/msika-logo-horizontal-on-dark.svg')).toString('base64')
+const ogMsika = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="mg" cx="82%" cy="18%" r="72%"><stop offset="0" stop-color="${MSIKA_GREEN}" stop-opacity=".7"/><stop offset="1" stop-color="${MSIKA_GREEN}" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="${MSIKA_INK}"/>
+  <rect width="1200" height="630" fill="url(#mg)"/>
+  <rect x="0" y="0" width="1200" height="6" fill="${MSIKA_ORANGE}"/>
+  <image x="72" y="110" width="612" height="192" href="data:image/svg+xml;base64,${msikaLogo}" xlink:href="data:image/svg+xml;base64,${msikaLogo}"/>
+  <text x="80" y="410" font-family="Geist, 'Segoe UI', Arial, sans-serif" font-size="40" font-weight="600" fill="${MSIKA_CREAM}" letter-spacing="-1">Find it, compare the price,</text>
+  <text x="80" y="462" font-family="Geist, 'Segoe UI', Arial, sans-serif" font-size="40" font-weight="600" fill="${MSIKA_CREAM}" letter-spacing="-1">know exactly where the stall is.</text>
+  <text x="80" y="550" font-family="Geist, 'Segoe UI', Arial, sans-serif" font-size="24" fill="${MSIKA_CREAM}" fill-opacity=".7">by Meco Innova · kumsika.app</text>
+</svg>`
+write('og-msika.png', await sharp(Buffer.from(ogMsika)).png({ compressionLevel: 9 }).toBuffer())
+
+// Aphunzi OG image (used on /products/aphunzi only): Aphunzi green on dark, endorsed by Meco Innova.
+// The "aphunzi" wordmark is outlined from Nunito 800 (scripts/fonts/), since the PNG renderer
+// can't load web fonts and would otherwise fall back to a system font.
+const APHUNZI_GREEN = '#58CC02'
+const APHUNZI_MIDNIGHT = '#000437'
+const nunito = opentype.loadSync(path.join(root, 'scripts/fonts/nunito-latin-800.woff'))
+const aphunziWord = nunito.getPath('aphunzi', 228, 232, 104).toPathData(2)
+const aphunziIcon = fs.readFileSync(path.join(pub, 'brand/aphunzi/icon.svg')).toString('base64')
+const ogAphunzi = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="ag" cx="82%" cy="18%" r="72%"><stop offset="0" stop-color="${APHUNZI_GREEN}" stop-opacity=".35"/><stop offset="1" stop-color="${APHUNZI_GREEN}" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#fff" stroke-opacity=".04"/></pattern>
+  </defs>
+  <rect width="1200" height="630" fill="${APHUNZI_MIDNIGHT}"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#ag)"/>
+  <rect x="0" y="0" width="1200" height="6" fill="${APHUNZI_GREEN}"/>
+  <image x="80" y="130" width="124" height="124" href="data:image/svg+xml;base64,${aphunziIcon}" xlink:href="data:image/svg+xml;base64,${aphunziIcon}"/>
+  <path d="${aphunziWord}" fill="${APHUNZI_GREEN}"/>
+  <text x="80" y="390" font-family="Geist, 'Segoe UI', Arial, sans-serif" font-size="46" font-weight="600" fill="#F4F5F7" letter-spacing="-1">School management that keeps</text>
+  <text x="80" y="448" font-family="Geist, 'Segoe UI', Arial, sans-serif" font-size="46" font-weight="600" fill="#F4F5F7" letter-spacing="-1">working when the internet doesn’t.</text>
+  <text x="80" y="550" font-family="Geist, 'Segoe UI', Arial, sans-serif" font-size="24" fill="${MUTED}">by Meco Innova · aphunzi.com</text>
+</svg>`
+write('og-aphunzi.png', await sharp(Buffer.from(ogAphunzi)).png({ compressionLevel: 9 }).toBuffer())
 
 // WhatsApp QR (crisp SVG).
 write(

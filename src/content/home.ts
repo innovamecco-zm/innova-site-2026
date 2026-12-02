@@ -1,21 +1,30 @@
 import { CURRENCY, PLANS } from './pricing'
-import { ZED_CRM } from './site'
+import { MSIKA, APHUNZI, ZED_CRM } from './site'
 
 export const HERO = {
   eyebrow: 'Meco Innova Ltd · Lusaka, Zambia',
-  headline: 'One Lusaka team for your CRM, your website and your IT.',
-  sub: `We make Zed CRM, a CRM priced in Kwacha from ${CURRENCY}${PLANS[0].price} a month. We also set up and look after websites, business email and IT for Zambian businesses.`,
+  headline: 'One Lusaka team for your software, your website and your IT.',
+  sub: `We make ${ZED_CRM.name} for sales teams, ${MSIKA.name} for Lusaka’s market traders, and ${APHUNZI.inline} for schools. We also set up and look after websites, business email and IT for Zambian companies.`,
   primaryCta: 'Talk to us',
-  secondaryCta: 'See Zed CRM',
+  secondaryCta: 'See our products',
 }
 
-/** The two lines of business, shown directly under the hero. */
-export const TWO_LINES = {
+/** "What we make": three product cards, then a full-width Services card. */
+export const WHAT_WE_MAKE = {
+  heading: 'What we make',
   zed: {
-    label: 'Product',
-    title: 'Zed CRM',
     body: 'For your sales team. Track leads, send quotes in Kwacha, and email or WhatsApp customers from their record.',
+    meta: `From ${CURRENCY}${PLANS[0].price}/month · ${ZED_CRM.trial}`,
     cta: 'Explore Zed CRM',
+  },
+  msika: {
+    body: 'For buyers and market traders. Search every Lusaka market, see the price, and know exactly which stall to walk to.',
+    meta: MSIKA.pricingShort,
+    cta: 'Explore Msika',
+  },
+  aphunzi: {
+    body: 'For schools. Attendance, marks, report cards and fees in one system that keeps working when the internet drops.',
+    cta: 'Explore Aphunzi',
   },
   services: {
     label: 'Websites, email & IT',
@@ -44,12 +53,12 @@ export const WHY = {
   ],
 }
 
-export type CtaVariant = 'company' | 'services' | 'zed'
+export type CtaVariant = 'company' | 'services' | 'zed' | 'msika' | 'aphunzi'
 
 /** Closing CTA band, one variant per context. */
 export const CTA_BANDS: Record<
   CtaVariant,
-  { heading: string; body: string; primary: string; primaryTo: string; secondary: string }
+  { heading: string; /** Empty = no body line. */ body: string; primary: string; primaryTo: string; secondary: string }
 > = {
   company: {
     heading: 'Tell us what you’re working on.',
@@ -66,10 +75,25 @@ export const CTA_BANDS: Record<
     secondary: 'WhatsApp us',
   },
   zed: {
-    heading: `Try Zed CRM free for ${ZED_CRM.trialLabel}.`,
+    heading: `Try Zed CRM free for ${ZED_CRM.trialDays} days.`,
+    // "No card needed" — see TODO(owner) on ZED_CRM.noCard.
     body: 'No card needed. Sign up, add your team, and pay by mobile money or cash only when you’re ready.',
     primary: 'Start free trial',
     primaryTo: ZED_CRM.signupUrl,
     secondary: 'Ask about Zed CRM',
+  },
+  msika: {
+    heading: 'Get your stall on Msika.',
+    body: 'It takes a few minutes on your phone.',
+    primary: 'List your stall',
+    primaryTo: MSIKA.signupUrl,
+    secondary: 'WhatsApp us',
+  },
+  aphunzi: {
+    heading: 'See it working in your school.',
+    body: '',
+    primary: 'Get your school on Aphunzi',
+    primaryTo: '/contact?need=schools',
+    secondary: 'WhatsApp us',
   },
 }

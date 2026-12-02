@@ -1,14 +1,15 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import { BRAND, type Brand } from '../../lib/brand'
 
-export type Brand = 'meco' | 'zed'
+export type { Brand }
 
 interface ButtonLinkProps {
   to: string
   children: ReactNode
   variant?: 'primary' | 'ghost'
   size?: 'md' | 'sm'
-  /** `zed` = Zed CRM blue (#2563EB); `meco` = company styles. */
+  /** `meco` = company styles; a product brand uses only that product's colour. */
   brand?: Brand
   className?: string
   /** Accessible label override, e.g. when the visible text is short. */
@@ -18,7 +19,7 @@ interface ButtonLinkProps {
 const isExternal = (to: string) => /^(https?:|mailto:|tel:)/.test(to)
 
 export function ButtonLink({ to, children, variant = 'primary', size = 'md', brand = 'meco', className = '', ariaLabel }: ButtonLinkProps) {
-  const cls = `btn ${variant === 'primary' ? 'btn-primary' : 'btn-ghost'} ${brand === 'zed' ? 'btn-zed' : ''} ${size === 'sm' ? 'btn-sm' : ''} ${className}`
+  const cls = `btn ${variant === 'primary' ? 'btn-primary' : 'btn-ghost'} ${BRAND[brand].btn} ${size === 'sm' ? 'btn-sm' : ''} ${className}`
   if (isExternal(to)) {
     const newTab = to.startsWith('http')
     return (

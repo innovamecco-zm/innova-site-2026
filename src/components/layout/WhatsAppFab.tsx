@@ -10,14 +10,18 @@ export function WhatsAppIcon({ className }: { className?: string }) {
   )
 }
 
-/** Picks the WhatsApp prefill that matches the page: Zed CRM, services, or the company. */
+/** Picks the WhatsApp link that matches the page: a product (on its own number), services, or the company. */
 export function WhatsAppFab() {
   const { pathname } = useLocation()
   const [href, label] = pathname.startsWith('/products/zed-crm')
     ? [WHATSAPP_URLS.zed, 'Ask about Zed CRM on WhatsApp']
-    : pathname.startsWith('/services')
-      ? [WHATSAPP_URLS.services, 'Ask about our services on WhatsApp']
-      : [WHATSAPP_URLS.meco, 'Chat with Meco Innova on WhatsApp']
+    : pathname.startsWith('/products/msika')
+      ? [WHATSAPP_URLS.msika, 'Message Msika on WhatsApp']
+      : pathname.startsWith('/products/aphunzi')
+        ? [WHATSAPP_URLS.aphunzi, 'Ask about Aphunzi on WhatsApp']
+        : pathname.startsWith('/services')
+          ? [WHATSAPP_URLS.services, 'Ask about our services on WhatsApp']
+          : [WHATSAPP_URLS.meco, 'Chat with Meco Innova on WhatsApp']
   return (
     <a
       href={href}

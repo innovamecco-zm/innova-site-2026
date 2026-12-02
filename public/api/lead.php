@@ -30,25 +30,30 @@ const ZED_WEBFORM_URL_DEFAULT = 'https://mecoinnovaltd.zedcrms.com/web-forms/for
  */
 const ZED_FORM_PAGE_URL_DEFAULT = 'https://mecoinnovaltd.zedcrms.com/web-forms/forms/7zQouAAkizZFnw8rxQfGe0zEfbiKPGaNXYPclhBAb7khl2CfSg/form.html';
 
-/** "What do you need?" option → Zed CRM pipeline id (ids from the web form's Pipeline list). */
+/**
+ * "What do you need?" option → Zed CRM pipeline id (ids from the web form's Pipeline list).
+ * Keys must match src/content/contact.ts exactly; scripts/check-lead-options.mjs checks this on build.
+ */
 const PIPELINES = [
     'Zed CRM (trial, pricing or support)' => 2, // Zedcrms Tenants
+    'Msika (listing a stall)'            => 1, // Default Pipeline (no Msika pipeline yet)
+    'Aphunzi (school management)'        => 1, // Default Pipeline (no Aphunzi pipeline yet)
     'A website'                          => 3, // Websites
     'Business email & domains'           => 3, // Websites
     'Custom software'                    => 4, // Information system
     'IT management'                      => 4, // Information system
-    'Marketplace updates'                => 1, // Default Pipeline
     'Something else'                     => 1, // Default Pipeline
 ];
 
 /** Short label used at the start of each lead title. */
 const TITLE_PREFIX = [
     'Zed CRM (trial, pricing or support)' => 'Zed CRM',
+    'Msika (listing a stall)'            => 'Msika',
+    'Aphunzi (school management)'        => 'Aphunzi',
     'A website'                          => 'Website',
     'Business email & domains'           => 'Business email & domains',
     'Custom software'                    => 'Custom software',
     'IT management'                      => 'IT management',
-    'Marketplace updates'                => 'Marketplace updates',
     'Something else'                     => 'Enquiry',
 ];
 

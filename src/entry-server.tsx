@@ -3,7 +3,7 @@ import { prerender } from 'react-dom/static'
 import { StaticRouter } from 'react-router-dom'
 import App from './App'
 import { REDIRECTS, ROUTES, getRouteMeta } from './content/seo'
-import { SITE, WHATSAPP_URL, ZED_CRM } from './content/site'
+import { APHUNZI, MSIKA, SITE, WHATSAPP_URL, ZED_CRM } from './content/site'
 import { PLANS } from './content/pricing'
 
 export { REDIRECTS, ROUTES, SITE }
@@ -29,11 +29,15 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').repl
 export function head(path: string): string {
   const meta = getRouteMeta(path)
   const url = SITE.url + (meta.path === '/' ? '/' : meta.path)
-  const isZed = meta.path === '/products/zed-crm'
   const og = `${SITE.url}${meta.ogImage ?? '/og-image.png'}`
-  const ogAlt = isZed
-    ? 'Zed CRM by Meco Innova: the CRM for Zambian SMEs, priced in Kwacha'
-    : 'Meco Innova logo: overlapping red and blue circles'
+  const ogAlt =
+    meta.path === '/products/zed-crm'
+      ? 'Zed CRM by Meco Innova: the CRM for Zambian SMEs, priced in Kwacha'
+      : meta.path === '/products/msika'
+        ? `${MSIKA.name} by Meco Innova: ${MSIKA.tagline}`
+        : meta.path === '/products/aphunzi'
+          ? `${APHUNZI.name} by Meco Innova: school management that keeps working when the internet doesn’t`
+          : 'Meco Innova logo: overlapping red and blue circles'
   const notFound = meta.path === '/404'
 
   const organization = {
@@ -102,8 +106,37 @@ export function head(path: string): string {
     },
   }
 
+  const msika = {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: MSIKA.name,
+    alternateName: `${MSIKA.name} — ${MSIKA.tagline}`,
+    url: MSIKA.url,
+    applicationCategory: 'ShoppingApplication',
+    operatingSystem: 'Web',
+    description:
+      'An online directory of Lusaka market stalls: each trader gets a page with products, prices in Kwacha, a WhatsApp button and their exact spot in the market.',
+    areaServed: { '@type': 'City', name: SITE.city },
+    publisher: { '@id': `${SITE.url}/#organization` },
+  }
+  // No offers/price: the site shows no pricing for Aphunzi.
+  const aphunzi = {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: APHUNZI.name,
+    url: APHUNZI.url,
+    image: `${SITE.url}${APHUNZI.logo.icon192}`,
+    applicationCategory: 'EducationalApplication',
+    operatingSystem: 'Web, Android, iOS (installs on the home screen)',
+    description:
+      'School management for Zambian schools: attendance registers, marks and report cards, fee payments, promotions and SMS to parents. Works offline and syncs when the connection returns.',
+    publisher: { '@id': `${SITE.url}/#organization` },
+  }
+
   const ld = [organization, localBusiness]
-  if (meta.path === '/' || meta.path === '/products/zed-crm') ld.push(software as never)
+  if (meta.path === '/' || meta.path === '/products' || meta.path === '/products/zed-crm') ld.push(software as never)
+  if (meta.path === '/' || meta.path === '/products' || meta.path === '/products/msika') ld.push(msika as never)
+  if (meta.path === '/' || meta.path === '/products' || meta.path === '/products/aphunzi') ld.push(aphunzi as never)
 
   const tags = [
     `<title>${esc(meta.title)}</title>`,

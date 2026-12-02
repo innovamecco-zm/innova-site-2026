@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { SectionHeader } from './SectionHeader'
-import type { Brand } from './ButtonLink'
+import { BRAND, type Brand } from '../../lib/brand'
 
 interface PageHeroProps {
   eyebrow?: string
@@ -8,7 +8,7 @@ interface PageHeroProps {
   body?: ReactNode
   /** Rendered above the heading (e.g. a product lockup). */
   top?: ReactNode
-  /** `zed` swaps the Meco gradient glow for a Zed-blue one. */
+  /** A product brand swaps the Meco gradient glow for one in that product's colour. */
   brand?: Brand
   children?: ReactNode
 }
@@ -21,10 +21,8 @@ export function PageHero({ eyebrow, heading, body, top, brand = 'meco', children
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute -top-64 left-1/2 h-[520px] w-[960px] -translate-x-1/2 ${
-          brand === 'zed'
-            ? 'opacity-30 [background:radial-gradient(closest-side,var(--zed-blue),transparent)]'
-            : 'opacity-25 [background:radial-gradient(closest-side,var(--purple),color-mix(in_srgb,var(--blue)_40%,transparent)_55%,transparent)]'
-        }`}
+          brand === 'meco' ? 'opacity-25' : 'opacity-30'
+        } ${BRAND[brand].glow}`}
       />
       <div className="container-x relative flex flex-col gap-8 pb-16 pt-16 sm:pb-24 sm:pt-24">
         {top}

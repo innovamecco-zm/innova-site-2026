@@ -36,7 +36,7 @@ export default function ZedCrm() {
           <div className="flex flex-col gap-4">
             <div className="flex flex-col gap-3 sm:flex-row">
               <ButtonLink to={ZED_CRM.signupUrl} brand="zed">
-                Start your {ZED_CRM.trialLabel} free
+                Start your {ZED_CRM.trial}
                 <ArrowRight className="size-4" aria-hidden="true" />
               </ButtonLink>
               <ButtonLink to="#pricing" variant="ghost" brand="zed">
@@ -102,7 +102,8 @@ export default function ZedCrm() {
                 brand="zed"
                 eyebrow="Pricing"
                 heading={<span id="pricing-heading">Priced in Kwacha. Every plan starts free.</span>}
-                body={`Every plan is free for the first ${ZED_CRM.trialLabel}, with no credit card. Prices are per business, per month, in Kwacha. Pay by ${PAYMENT_METHODS}.`}
+                // "with no credit card" — see TODO(owner) on ZED_CRM.noCard.
+                body={`Every plan starts with a ${ZED_CRM.trial}, with no credit card. Prices are per business, per month, in Kwacha. Pay by ${PAYMENT_METHODS}.`}
               />
             </Reveal>
             <Reveal as="ul" className="grid gap-4 lg:grid-cols-3">

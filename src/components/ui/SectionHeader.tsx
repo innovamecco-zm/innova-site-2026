@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { RevealItem } from '../../lib/motion'
-import type { Brand } from './ButtonLink'
+import { BRAND, type Brand } from '../../lib/brand'
 
 interface SectionHeaderProps {
   eyebrow?: string
@@ -23,7 +23,7 @@ export function SectionHeader({ eyebrow, heading, body, level = 2, align = 'left
           <p className="eyebrow">
             <span
               aria-hidden="true"
-              className={`h-px w-6 ${brand === 'zed' ? 'bg-zed' : 'bg-[image:var(--brand-gradient)]'}`}
+              className={`h-px w-6 ${BRAND[brand].rule}`}
             />
             {eyebrow}
           </p>

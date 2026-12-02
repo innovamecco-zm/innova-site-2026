@@ -1,10 +1,9 @@
 import { Island } from '../components/ui/Island'
 import { Hero } from '../components/home/Hero'
-import { TwoLines } from '../components/home/TwoLines'
+import { WhatWeMake } from '../components/home/WhatWeMake'
 import { Recognition } from '../components/home/Recognition'
 import { Products } from '../components/home/Products'
 import { ServicesGrid } from '../components/home/ServicesGrid'
-import { ComingNext } from '../components/home/ComingNext'
 import { WorkGrid } from '../components/home/WorkGrid'
 import { Why } from '../components/home/Why'
 import { FinalCta } from '../components/home/FinalCta'
@@ -21,7 +20,7 @@ export default function Home() {
         <Hero />
       </Island>
       <Island>
-        <TwoLines />
+        <WhatWeMake />
       </Island>
       <Island>
         <Recognition />
@@ -46,10 +45,6 @@ export default function Home() {
             <ServicesGrid />
           </div>
         </section>
-      </Island>
-
-      <Island>
-        <ComingNext />
       </Island>
 
       <Island>

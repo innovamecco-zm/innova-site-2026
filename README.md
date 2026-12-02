@@ -25,12 +25,17 @@ Copy `.env.example` to `.env` and set:
 
 All copy lives in typed files under `src/content/` — edit there, not in components:
 
-- `site.ts` — company details, WhatsApp links, email, Zed CRM URLs and trial length, payment methods, marketplace placeholder, recognition line
-- `home.ts` — hero, two lines of business, "why us", CTA bands
-- `products.ts` — Zed CRM features and screenshot paths
-- `pricing.ts` — Starter / Growth / Pro. The "from K…" price in the hero, home teaser and meta description is read from the first plan
-- `faq.ts`, `services.ts`, `work.ts`, `team.ts`, `nav.ts`
+- `site.ts` — company details; the three products (`ZED_CRM`, `MSIKA`, `APHUNZI`) with their URLs, trial length, Msika's WhatsApp number, logo files and Aphunzi's features; WhatsApp links; payment methods; recognition line. Open questions are marked `TODO(owner)`.
+- `home.ts` — hero, "What we make", "why us", CTA bands (company, services, zed, msika, aphunzi)
+- `products.ts` — Zed CRM features and screenshots; Msika and Aphunzi page copy; `/products` intro; one-line product descriptions
+- `pricing.ts` — Zed CRM Starter / Growth / Pro. The "from K…" price on the home page, `/products` and meta descriptions is read from the first plan
+- `contact.ts` — "What do you need?" options and `?need=` presets. Must match `PIPELINES`/`TITLE_PREFIX` in `public/api/lead.php`; the build fails if they don't (`scripts/check-lead-options.mjs`)
+- `faq.ts` (Zed CRM and Msika), `services.ts`, `work.ts`, `team.ts`, `nav.ts`
 - `seo.ts` — per-route `<title>` and meta description (also drives `sitemap.xml`)
+
+### Brands
+
+Meco Innova is the company; Zed CRM, Msika and Aphunzi each have their own colour and logo and carry "by Meco Innova". `src/lib/brand.ts` maps each brand (`meco | zed | msika | aphunzi`) to its classes; the product colours are CSS variables in `src/index.css` (`.btn-*`, `.edge-*`, `.*-scope`). A product colour never appears in company sections, and the Meco gradient never appears inside a product section. Logo files live in `public/brand/<product>/`; Msika uses an on-dark copy of its horizontal logo (ink wordmark recoloured to Msika cream). Aphunzi's wordmark uses self-hosted Nunito 800 (`public/fonts/nunito-latin-800.woff2`).
 
 ## How it fits together
 

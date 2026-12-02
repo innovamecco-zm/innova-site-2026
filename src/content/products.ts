@@ -1,5 +1,7 @@
 import type { LucideIcon } from 'lucide-react'
 import { Database, FileText, Inbox, MessageCircle, Smartphone, Users, Workflow } from 'lucide-react'
+import { APHUNZI } from './site'
+
 
 export interface Feature {
   icon: LucideIcon
@@ -12,6 +14,7 @@ export const ZED_INTRO = {
   tagline: 'The CRM for Zambian SMEs, priced in Kwacha.',
   body: 'Leads, contacts, quotes and customer emails on one record, on a laptop at the office or a phone on the road.',
   byline: 'by Meco Innova Ltd, Lusaka',
+  // "No credit card" — see TODO(owner) on ZED_CRM.noCard (src/content/site.ts).
   noCard: 'No credit card. Pay by mobile money or cash when you’re ready.',
 }
 
@@ -47,3 +50,63 @@ export const ZED_SCREENS: Screen[] = [
   { src: '/screens/zed-contact.svg', alt: 'Zed CRM contact record with an activity timeline', width: 1280, height: 800 },
   { src: '/screens/zed-mobile.svg', alt: 'Zed CRM installed as an app on a phone', width: 390, height: 780 },
 ]
+
+// ── Msika ──────────────────────────────────────────────────────────────────────────
+
+export const MSIKA_PAGE = {
+  byline: 'by Meco Innova Ltd, Lusaka',
+  heading: 'Find it, compare the price, know exactly where the stall is.',
+  body: 'Msika puts Lusaka’s market traders online. Every stall gets a page with its products, prices in Kwacha, a WhatsApp button and its exact spot in the market.',
+  primary: 'Visit Msika',
+  secondary: 'List your stall',
+  buyers: {
+    heading: 'For buyers',
+    points: [
+      'Search across every market at once',
+      'Compare prices before you leave home',
+      'Message the trader on WhatsApp, then walk straight to their stall',
+    ],
+  },
+  traders: {
+    heading: 'For traders',
+    points: [
+      'Sign up on your phone with your WhatsApp number',
+      'Add your products with a photo and a price',
+      'Get a QR sign for your stall so customers can find you again',
+    ],
+  },
+  verified: {
+    heading: 'Verified stalls',
+    body: 'Stalls with a verified badge have been checked by our team by phone or in person, so you know there’s a real trader at a real stall.',
+  },
+  pricing: {
+    heading: 'Pricing for traders',
+  },
+}
+
+// ── Aphunzi (school management) ───────────────────────────────────────────────────────
+
+export const APHUNZI_PAGE = {
+  byline: 'by Meco Innova Ltd, Lusaka',
+  heading: 'School management that keeps working when the internet doesn’t.',
+  body: `${APHUNZI.name} keeps your school’s records in one place. It runs in the browser, keeps working offline, and syncs everything when the connection comes back.`,
+  /** For schools joining (contact form, preselected) and for schools already on it (aphunzi.com). */
+  primary: 'Get your school on Aphunzi',
+  secondary: 'Find your school',
+  featuresHeading: 'Features',
+}
+
+// ── /products ──────────────────────────────────────────────────────────────────────
+
+export const PRODUCTS_PAGE = {
+  eyebrow: 'Products',
+  heading: 'Software we build and run in Lusaka.',
+  body: 'Three products, each built for a problem we kept seeing in Zambian businesses and markets. All priced in Kwacha, and all supported by the same team.',
+}
+
+/** One-line descriptions used in the nav dropdown, footer and product cards. */
+export const PRODUCT_LINES = {
+  zed: 'CRM for sales teams, priced in Kwacha',
+  msika: 'Find Lusaka market stalls and order on WhatsApp',
+  aphunzi: 'School management that works offline',
+}

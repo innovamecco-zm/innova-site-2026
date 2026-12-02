@@ -35,7 +35,7 @@ export function Hero() {
                 <ArrowRight className="size-4" aria-hidden="true" />
               </ButtonLink>
             </Magnetic>
-            <ButtonLink to="/products/zed-crm" variant="ghost">
+            <ButtonLink to="/products" variant="ghost">
               {HERO.secondaryCta}
             </ButtonLink>
           </div>
