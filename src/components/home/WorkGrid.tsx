@@ -31,7 +31,7 @@ function CardArt({ study }: { study: CaseStudy }) {
 /** Client case studies (home and /work). */
 export function WorkGrid() {
   return (
-    <Reveal as="ul" className="grid gap-4 md:grid-cols-2">
+    <Reveal as="ul" className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
       {CASE_STUDIES.map((s) => (
         <RevealItem as="li" key={s.slug}>
           <TiltCard as="article" max={5} className="flex flex-col">

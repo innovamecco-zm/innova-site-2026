@@ -15,7 +15,7 @@ export interface CaseStudy {
 export const WORK_INTRO = {
   eyebrow: 'Our work',
   heading: 'Client work.',
-  body: 'A civic platform for Zambia’s 2026 elections, and the website, email and IT for a Lusaka procurement firm.',
+  body: 'A civic platform for Zambia’s 2026 elections, the website, email and IT for a Lusaka procurement firm, and the website for a Lusaka ICT company.',
 }
 
 export const CASE_STUDIES: CaseStudy[] = [
@@ -40,5 +40,16 @@ export const CASE_STUDIES: CaseStudy[] = [
     tags: ['Website', 'Email', 'IT management'],
     accent: 'blue',
     href: 'https://gentlemansltd.com',
+  },
+  {
+    slug: 'eits',
+    title: 'Empire IT Solutions (EiTS®)',
+    client: 'Website client · ICT services',
+    // Description of EiTS taken from eitszm.com itself.
+    summary:
+      'Empire IT Solutions is a registered Zambian ICT company in Lusaka, offering ICT consulting, software development, IT support and IT hardware. We built its website.',
+    tags: ['Website'],
+    accent: 'red',
+    href: 'https://eitszm.com',
   },
 ]

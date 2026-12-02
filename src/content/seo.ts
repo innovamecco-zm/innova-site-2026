@@ -58,7 +58,7 @@ export const ROUTES: RouteMeta[] = [
   {
     path: '/work',
     title: 'Client work | Meco Innova',
-    description: 'Client work from Meco Innova: a civic platform for Zambia’s 2026 elections, and managed website, email and IT for a Lusaka procurement firm.',
+    description: 'Client work from Meco Innova: a civic platform for Zambia’s 2026 elections, managed website, email and IT for a Lusaka procurement firm, and the website for Empire IT Solutions.',
     index: true,
   },
   {
