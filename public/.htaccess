@@ -20,8 +20,11 @@ ErrorDocument 403 /404.html
   RewriteRule ^compliance/?$ /about [L,R=301]
   RewriteRule ^products/schools/?$ /products/aphunzi [L,R=301]
 
-  # Canonical URLs have no trailing slash: /contact/ -> /contact
+  # Canonical URLs have no trailing slash: /contact/ -> /contact — but only when that page
+  # exists. The host adds a trailing slash to bare folder URLs (DirectorySlash Off is ignored
+  # there), so stripping it unconditionally loops for folders with no page, e.g. /assets/.
   RewriteCond %{REQUEST_URI} !^/$
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
   RewriteRule ^(.+)/$ /$1 [L,R=301]
 
   # Serve the prerendered page for clean URLs: /contact -> /contact.html
